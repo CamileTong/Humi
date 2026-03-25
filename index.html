@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蜂鸟日色·Humi</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>蜂鸟日色·Humi</h1>
+        <div class="month-nav">
+          <button id="prevMonthBtn" type="button" aria-label="上个月">‹</button>
+          <h2 id="monthLabel"></h2>
+          <button id="nextMonthBtn" type="button" aria-label="下个月">›</button>
+        </div>
+        <div class="data-actions">
+          <button id="exportBtn" class="ghost" type="button">导出</button>
+          <button id="importBtn" class="ghost" type="button">导入</button>
+          <input id="importFileInput" type="file" accept="application/json,.json" hidden />
+        </div>
+      </header>
+
+      <section class="calendar-section">
+        <div class="weekday-row" id="weekdayRow"></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+    </main>
+
+    <aside class="editor-panel" id="editorPanel" aria-hidden="true">
+      <div class="editor-header">
+        <h3 id="editorDateLabel">--</h3>
+        <button id="closeEditorBtn" class="ghost" type="button">关闭</button>
+      </div>
+
+      <div class="field">
+        <label for="scoreInput">Score（1-10）</label>
+        <div class="score-row">
+          <input id="scoreInput" type="range" min="1" max="10" step="1" />
+          <span id="scoreValue">1</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tags（可选）</label>
+        <div id="selectedTags" class="selected-tags"></div>
+        <div class="tag-create-row">
+          <input id="newTagInput" type="text" placeholder="新建 tag，例如 burnout" />
+          <button id="addTagBtn" type="button">添加</button>
+        </div>
+        <div id="tagList" class="tag-list"></div>
+      </div>
+
+      <details class="field">
+        <summary>Note（可选，默认折叠）</summary>
+        <textarea id="noteInput" rows="8" placeholder="记录今天发生了什么..."></textarea>
+      </details>
+
+      <p class="autosave-hint">自动保存中（修改后立即生效）</p>
+    </aside>
+
+    <div id="hoverCard" class="hover-card" aria-hidden="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
